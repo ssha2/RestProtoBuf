@@ -20,11 +20,12 @@ public class UsersController : ControllerBase
         // Simulating a response
         var response = new UserResponse
         {
-            UserId = "user_99",
-            Email = "poc@isales.com",
-            IsActive = true
+            UserId = "99",
+            Email = "poc@isales.ru",
+            IsActive = true,
+            SomeText=request.SomeText +"_ret"
         };
 
-        return Ok(response); // The formatter handles binary conversion
+        return Ok(response); 
     }
 }

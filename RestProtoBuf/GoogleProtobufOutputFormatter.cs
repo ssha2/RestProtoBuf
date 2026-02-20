@@ -17,15 +17,47 @@ public class GoogleProtobufOutputFormatter : OutputFormatter
         return type != null && typeof(IMessage).IsAssignableFrom(type);
     }
 
+    // public override async Task WriteResponseBodyAsync(OutputFormatterWriteContext context)
+    // {
+    //     var response = context.HttpContext.Response;
+    //     
+    //     // Cast the object returned by the controller to an IMessage
+    //     if (context.Object is IMessage message)
+    //     {
+    //         // Write the Protobuf binary directly to the response body
+    //         await response.Body.WriteAsync(message.ToByteArray());
+    //     }
+    // }
+    
+
     public override async Task WriteResponseBodyAsync(OutputFormatterWriteContext context)
     {
         var response = context.HttpContext.Response;
-        
-        // Cast the object returned by the controller to an IMessage
+    
         if (context.Object is IMessage message)
         {
-            // Write the Protobuf binary directly to the response body
-            await response.Body.WriteAsync(message.ToByteArray());
+            response.ContentType = "application/x-protobuf";
+
+            int messageSize = message.CalculateSize();
+      
+            byte[] rentedBuffer = System.Buffers.ArrayPool<byte>.Shared.Rent(messageSize);
+
+            try
+            {
+        
+                Span<byte> preciseSpan = rentedBuffer.AsSpan(0, messageSize);
+      
+                message.WriteTo(preciseSpan);
+
+                //  в поток именно  заполненные байты
+                await response.Body.WriteAsync(rentedBuffer.AsMemory(0, messageSize));
+            }
+            finally
+            {
+         
+                System.Buffers.ArrayPool<byte>.Shared.Return(rentedBuffer);
+            }
         }
     }
+
 }

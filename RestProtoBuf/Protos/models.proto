@@ -4,10 +4,12 @@ option csharp_namespace = "RestProtoBuf.Models";
 
 message UserRequest {
   string session_id = 1;
+  string some_text = 2;
 }
 
 message UserResponse {
   string user_id = 1;
   string email = 2;
   bool is_active = 3;
+  string some_text = 4;
 }

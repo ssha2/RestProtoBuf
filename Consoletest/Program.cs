@@ -10,7 +10,7 @@ namespace RestProtoBuf
     {
         static void Main()
         {
-            var request = new UserRequest { SessionId = "poc-session-id" };
+            var request = new UserRequest { SessionId = "ABSBSBSBSB11111",SomeText = "TestForTest"};
 
             string path = @"C:\Workspace\RestProtoBuf\RestProtoBuf\user_request.bin";
 
