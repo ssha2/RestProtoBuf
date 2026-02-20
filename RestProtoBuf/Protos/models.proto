@@ -1,0 +1,13 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "RestProtoBuf.Models";
+
+message UserRequest {
+  string session_id = 1;
+}
+
+message UserResponse {
+  string user_id = 1;
+  string email = 2;
+  bool is_active = 3;
+}

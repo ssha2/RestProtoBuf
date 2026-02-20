@@ -1,0 +1,14 @@
+﻿### Test with JSON (Should fail or return 415 Unsupported Media Type)
+POST http://localhost:5147/api/users/context
+Content-Type: application/json
+
+{
+  "sessionId": "12345"
+}
+
+### Test with Protobuf (Requires a binary body)
+POST http://localhost:5147/api/users/context
+Content-Type: application/x-protobuf
+Accept: application/x-protobuf
+
+< ./user_request.bin
